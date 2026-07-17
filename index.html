@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ARCO Consultores — Diagnóstico de madurez en sostenibilidad para tu empresa.">
+<title>ARCO — Diagnóstico de sostenibilidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --verde:#A1DB23; --verde-hover:#8ec41e; --verde-osc:#04452D;
+  --amarillo:#FFC807; --blanco:#FFFFFF; --gris-bg:#F7F8F5;
+  --gris-borde:#E5E9E0; --texto:#0F2218; --suave:#4A5F45;
+  --font-titulo:'Noto Sans','Helvetica Neue',Arial,sans-serif;
+  --font-cuerpo:'Noto Sans','Helvetica Neue',Arial,sans-serif;
+  --r:10px; --r-lg:16px; --r-pill:100px;
+  --max:1080px; --sombra:0 2px 18px rgba(4,69,45,0.09);
+}
+body{font-family:var(--font-cuerpo);background:var(--blanco);color:var(--texto);line-height:1.65;-webkit-font-smoothing:antialiased;}
+
+/* HERO */
+.hero{background:var(--verde-osc);padding:60px 24px 56px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;bottom:-140px;right:-80px;width:560px;height:560px;border:90px solid rgba(161,219,35,0.07);border-radius:50%;pointer-events:none;}
+.hero::after{content:'';position:absolute;top:-60px;right:120px;width:300px;height:300px;border:50px solid rgba(255,200,7,0.05);border-radius:50%;pointer-events:none;}
+.hero-inner{max-width:var(--max);margin:0 auto;position:relative;z-index:1;}
+.hero-logo{height:60px;display:block;margin-bottom:44px;}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--verde);margin-bottom:16px;}
+.hero h1{font-family:var(--font-titulo);font-size:clamp(28px,4.2vw,46px);font-weight:700;color:var(--blanco);line-height:1.14;max-width:580px;margin-bottom:20px;letter-spacing:-0.01em;}
+.hero h1 span{color:var(--verde);}
+.hero-desc{font-size:16px;font-weight:300;color:rgba(255,255,255,0.78);max-width:480px;margin-bottom:36px;line-height:1.8;}
+.hero-cta{display:inline-flex;align-items:center;gap:9px;background:var(--verde);color:var(--verde-osc);text-decoration:none;padding:14px 28px;border-radius:var(--r);font-size:15px;font-weight:700;transition:background 0.2s,transform 0.15s;}
+.hero-cta:hover{background:var(--verde-hover);transform:translateY(-1px);}
+.hero-cta svg{width:15px;height:15px;}
+
+/* STRIP */
+.resource-strip{background:var(--amarillo);padding:18px 24px;}
+.resource-strip-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.resource-icon{width:38px;height:38px;background:rgba(4,69,45,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.resource-icon svg{width:20px;height:20px;color:var(--verde-osc);}
+.resource-txt{font-size:14px;font-weight:600;color:var(--verde-osc);flex:1;}
+.resource-txt span{font-weight:400;color:rgba(4,69,45,0.7);margin-left:6px;}
+
+/* MAIN */
+.main-section{padding:72px 24px 80px;background:var(--gris-bg);}
+.main-layout{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+@media(max-width:760px){.main-layout{grid-template-columns:1fr;gap:40px;}.col-info{order:2;}.col-form{order:1;}}
+
+/* LEFT COL */
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--verde-osc);margin-bottom:12px;}
+.col-titulo{font-family:var(--font-titulo);font-size:clamp(22px,2.8vw,30px);font-weight:700;color:var(--verde-osc);line-height:1.22;margin-bottom:18px;letter-spacing:-0.01em;}
+.col-desc{font-size:15px;font-weight:300;color:var(--suave);line-height:1.75;margin-bottom:32px;}
+.beneficios{display:flex;flex-direction:column;gap:18px;margin-bottom:36px;}
+.beneficio{display:flex;align-items:flex-start;gap:14px;}
+.beneficio-num{width:28px;height:28px;background:var(--verde);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;color:var(--verde-osc);margin-top:1px;}
+.beneficio-txt p{font-size:16px;font-weight:600;color:var(--verde-osc);margin-bottom:5px;}
+.beneficio-txt small{font-size:14px;font-weight:300;color:var(--suave);line-height:1.65;}
+.cita{background:var(--verde-osc);border-radius:var(--r-lg);padding:24px 28px;border-left:4px solid var(--verde);}
+.cita blockquote{font-size:15px;font-weight:300;font-style:italic;color:rgba(255,255,255,0.88);line-height:1.65;margin-bottom:12px;}
+.cita-autor{font-size:12px;font-weight:600;color:var(--verde);letter-spacing:0.05em;text-transform:uppercase;}
+
+/* FORM CARD */
+.form-card{background:var(--blanco);border-radius:var(--r-lg);box-shadow:var(--sombra);padding:38px 34px;border:1px solid var(--gris-borde);border-top:4px solid var(--verde);position:sticky;top:24px;}
+@media(max-width:460px){.form-card{padding:26px 18px;}}
+.form-titulo{font-family:var(--font-titulo);font-size:19px;font-weight:700;color:var(--verde-osc);margin-bottom:4px;letter-spacing:-0.01em;}
+.form-sub{font-size:13px;font-weight:300;color:var(--suave);margin-bottom:24px;}
+.campo{margin-bottom:14px;}
+.campo label{display:block;font-size:11px;font-weight:600;color:var(--verde-osc);margin-bottom:5px;letter-spacing:0.06em;text-transform:uppercase;}
+.campo input,.campo select{width:100%;padding:11px 13px;border:1.5px solid var(--gris-borde);border-radius:var(--r);font-family:var(--font-cuerpo);font-size:15px;font-weight:400;color:var(--texto);background:var(--blanco);transition:border-color 0.2s,box-shadow 0.2s;appearance:none;-webkit-appearance:none;}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2304452D' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;cursor:pointer;}
+.campo input::placeholder{color:#A8B5A3;}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(161,219,35,0.18);}
+.campo input.valido{border-color:var(--verde);}
+.campo input.con-error{border-color:#C53030;box-shadow:0 0 0 3px rgba(197,48,48,0.07);}
+.campo-error{font-size:12px;color:#C53030;margin-top:5px;display:none;line-height:1.4;}
+.campo-error.visible{display:block;}
+.btn-submit{width:100%;background:var(--verde);color:var(--verde-osc);border:none;border-radius:var(--r);padding:15px 24px;font-family:var(--font-cuerpo);font-size:15px;font-weight:700;cursor:pointer;margin-top:4px;transition:background 0.2s,transform 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-submit:hover:not(:disabled){background:var(--verde-hover);transform:translateY(-1px);}
+.btn-submit:disabled{background:var(--gris-borde);color:var(--suave);cursor:not-allowed;}
+.btn-spinner{width:15px;height:15px;border:2px solid rgba(4,69,45,0.2);border-top-color:var(--verde-osc);border-radius:50%;animation:girar 0.7s linear infinite;display:none;}
+@keyframes girar{to{transform:rotate(360deg);}}
+.legal{font-size:11px;font-weight:300;color:var(--suave);text-align:center;margin-top:12px;line-height:1.55;}
+.form-garantias{display:flex;flex-direction:column;gap:9px;margin-top:18px;padding-top:16px;border-top:1px solid var(--gris-borde);}
+.garantia{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:400;color:var(--suave);}
+.garantia svg{width:14px;height:14px;color:var(--verde);flex-shrink:0;}
+.estado{display:none;}
+.estado.activo{display:block;}
+.estado-fallo{text-align:center;padding:14px 0;}
+.fallo-titulo{font-size:15px;font-weight:600;color:#C53030;margin-bottom:6px;}
+.fallo-desc{font-size:13px;font-weight:300;color:var(--suave);margin-bottom:14px;}
+.btn-reintentar{background:none;border:1.5px solid var(--verde-osc);color:var(--verde-osc);padding:8px 20px;border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;}
+
+/* QUIZ */
+#quizWrapper{display:none;}
+#quizWrapper.activo{display:block;}
+.quiz-progress-bar{background:var(--gris-borde);border-radius:100px;height:6px;margin-bottom:24px;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:var(--verde);border-radius:100px;transition:width 0.4s ease;width:0%;}
+.quiz-progress-label{font-size:12px;font-weight:500;color:var(--suave);margin-bottom:8px;text-align:right;}
+.quiz-bloque{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--verde);margin-bottom:6px;}
+.quiz-pregunta{font-family:var(--font-titulo);font-size:17px;font-weight:700;color:var(--verde-osc);line-height:1.3;margin-bottom:18px;}
+.quiz-opciones{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.quiz-opcion{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--gris-borde);border-radius:var(--r);cursor:pointer;transition:border-color 0.18s,background 0.18s;background:var(--blanco);user-select:none;}
+.quiz-opcion:hover{border-color:var(--verde);background:#f6fde8;}
+.quiz-opcion.seleccionada{border-color:var(--verde);background:#f0fad6;box-shadow:0 0 0 3px rgba(161,219,35,0.15);}
+.quiz-opcion-letra{width:24px;height:24px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--gris-borde);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--suave);transition:all 0.18s;}
+.quiz-opcion.seleccionada .quiz-opcion-letra{background:var(--verde);border-color:var(--verde);color:var(--verde-osc);}
+.quiz-opcion-txt{font-size:14px;font-weight:400;color:var(--texto);line-height:1.5;padding-top:1px;}
+
+/* Checkboxes para P8 */
+.quiz-checkbox-wrap{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.quiz-checkbox{display:flex;align-items:center;gap:12px;padding:11px 16px;border:1.5px solid var(--gris-borde);border-radius:var(--r);cursor:pointer;transition:border-color 0.18s,background 0.18s;background:var(--blanco);user-select:none;}
+.quiz-checkbox:hover{border-color:var(--verde);background:#f6fde8;}
+.quiz-checkbox.seleccionada{border-color:var(--verde);background:#f0fad6;}
+.quiz-checkbox-box{width:18px;height:18px;flex-shrink:0;border-radius:4px;border:1.5px solid var(--gris-borde);display:flex;align-items:center;justify-content:center;transition:all 0.18s;}
+.quiz-checkbox.seleccionada .quiz-checkbox-box{background:var(--verde);border-color:var(--verde);}
+.quiz-checkbox.seleccionada .quiz-checkbox-box::after{content:'✓';font-size:11px;font-weight:700;color:var(--verde-osc);}
+.quiz-checkbox-txt{font-size:14px;font-weight:400;color:var(--texto);line-height:1.4;}
+.quiz-otro-input{margin-top:6px;margin-left:30px;padding:8px 12px;border:1.5px solid var(--gris-borde);border-radius:var(--r);font-size:14px;font-weight:300;width:calc(100% - 30px);font-family:var(--font-cuerpo);}
+.quiz-otro-input:focus{outline:none;border-color:var(--verde);}
+
+.quiz-nav{display:flex;gap:10px;}
+.btn-quiz-sig{flex:1;background:var(--verde);color:var(--verde-osc);border:none;border-radius:var(--r);padding:13px 20px;font-family:var(--font-cuerpo);font-size:14px;font-weight:700;cursor:pointer;transition:background 0.2s,transform 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-quiz-sig:hover:not(:disabled){background:var(--verde-hover);transform:translateY(-1px);}
+.btn-quiz-sig:disabled{background:var(--gris-borde);color:var(--suave);cursor:not-allowed;}
+.btn-quiz-sig svg{width:14px;height:14px;}
+.btn-quiz-ant{background:none;color:var(--suave);border:1.5px solid var(--gris-borde);border-radius:var(--r);padding:13px 16px;font-family:var(--font-cuerpo);font-size:14px;font-weight:500;cursor:pointer;transition:border-color 0.2s,color 0.2s;}
+.btn-quiz-ant:hover{border-color:var(--verde-osc);color:var(--verde-osc);}
+.quiz-alerta{font-size:12px;color:#C53030;margin-top:-16px;margin-bottom:10px;display:none;}
+.quiz-alerta.visible{display:block;}
+
+/* Campo comentario P última */
+.quiz-comentario-wrap{margin-top:16px;}
+.quiz-comentario-label{font-size:12px;font-weight:500;color:var(--suave);margin-bottom:8px;display:block;}
+.quiz-comentario{width:100%;padding:11px 13px;border:1.5px solid var(--gris-borde);border-radius:var(--r);font-family:var(--font-cuerpo);font-size:14px;font-weight:300;color:var(--texto);background:var(--blanco);resize:vertical;min-height:80px;line-height:1.6;transition:border-color 0.2s,box-shadow 0.2s;}
+.quiz-comentario::placeholder{color:#A8B5A3;}
+.quiz-comentario:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(161,219,35,0.18);}
+
+/* ══ RESULTADO REDISEÑADO ══ */
+#resultadoWrapper{display:none;padding:4px 0;}
+#resultadoWrapper.activo{display:block;}
+
+.res-header{margin-bottom:20px;}
+.res-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--suave);margin-bottom:12px;}
+.res-etapa-frase{font-family:var(--font-titulo);font-size:16px;font-weight:400;color:var(--verde-osc);line-height:1.4;margin-bottom:14px;}
+.res-etapa-frase strong{font-weight:700;}
+.res-pill{display:inline-block;background:var(--verde);color:var(--verde-osc);font-size:18px;font-weight:700;padding:10px 28px;border-radius:100px;letter-spacing:0.01em;margin-bottom:6px;}
+
+/* Velocímetro */
+.res-gauge-wrap{display:flex;align-items:center;gap:20px;background:var(--gris-bg);border-radius:var(--r-lg);padding:20px;margin-bottom:20px;}
+.res-gauge{flex-shrink:0;}
+.res-gauge svg{width:120px;height:72px;overflow:visible;}
+.res-gauge-info{flex:1;}
+.res-gauge-pct{font-family:var(--font-titulo);font-size:28px;font-weight:700;color:var(--verde-osc);line-height:1;}
+.res-gauge-label{font-size:11px;font-weight:400;color:var(--suave);margin-top:4px;}
+
+/* Barras por bloque */
+.res-bloques{margin-bottom:20px;}
+.res-bloques-titulo{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--suave);margin-bottom:12px;}
+.res-bloque-item{margin-bottom:12px;}
+.res-bloque-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.res-bloque-name{font-size:12px;font-weight:600;color:var(--verde-osc);}
+.res-bloque-pct{font-size:12px;font-weight:700;color:var(--verde-osc);}
+.res-bloque-bar-bg{height:6px;background:var(--gris-borde);border-radius:100px;overflow:hidden;}
+.res-bloque-bar-fill{height:100%;background:var(--verde);border-radius:100px;transition:width 0.6s ease;}
+
+/* Mensaje y paso */
+.res-mensaje{font-size:14px;font-weight:300;color:var(--suave);line-height:1.75;margin-bottom:16px;}
+.res-paso-box{background:var(--gris-bg);border-radius:var(--r);padding:14px 18px;margin-bottom:20px;border-left:3px solid var(--verde);}
+.res-paso-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--verde);margin-bottom:5px;}
+.res-paso-txt{font-size:13px;font-weight:500;color:var(--verde-osc);line-height:1.6;}
+
+/* WhatsApp */
+.btn-whatsapp{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#25D366;color:#fff;border:none;border-radius:var(--r);padding:15px 24px;font-family:var(--font-cuerpo);font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:background 0.2s,transform 0.15s;}
+.btn-whatsapp:hover{background:#1ebe5c;transform:translateY(-1px);}
+.btn-whatsapp svg{width:20px;height:20px;flex-shrink:0;}
+.resultado-nota{font-size:11px;font-weight:300;color:var(--suave);text-align:center;margin-top:10px;line-height:1.5;}
+
+/* FOOTER */
+footer{background:var(--verde-osc);padding:28px 24px;}
+.footer-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.footer-logo{height:34px;opacity:0.85;}
+.footer-txt{font-size:12px;font-weight:300;color:rgba(255,255,255,0.5);text-align:right;}
+@media(max-width:600px){.footer-inner{justify-content:center;text-align:center;}.footer-txt{text-align:center;}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <img class="hero-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NzUuOSAzMzUuODMiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojZmZmO308L3N0eWxlPjwvZGVmcz48ZyBpZD0iTGF5ZXJfMS0yIj48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01Ni4wNiwyNjAuMjhsLTIzLjg5LDc1LjU1TDAsMzI0LjE0LDc5LjkzLDc1LjU1aDQxLjkybDc5LjkzLDI0OC41OC0zMi4xNywxMS43LTIzLjQtNzUuNTVINTYuMDZaTTEwMC45LDExMy41N2wtMzYuMDcsMTE3LjQ3aDcyLjE0bC0zNi4wNy0xMTcuNDdaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjI4LjU4LDQuMzloODcuNzNjMzIuMTcsMCw3Mi42MiwyNy43OCw3Mi42Miw4Ni4yNywwLDM5Ljk3LTE2LjA4LDc3Ljk5LTU2LjA1LDkxLjYzbDY3LjI2LDEzOS40LTI5LjI1LDE0LjE0LTczLjExLTE1MS4xaC0zNi41NnYxNDQuNzZoLTMyLjY2VjQuMzlaTTI2MS4yMywxNTUuNDloNDcuNzdjMjguMjcsMCw0NS44Mi0yMC45Niw0NS44Mi02NC44M3MtMjAuNDctNTcuMDMtNTMuNjItNTcuMDNoLTM5Ljk3djEyMS44NloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01ODEuOTMsMjgwLjc1Yy0xOS4wMSwzMC43MS00Ny4yOCw1My4xMy04NC4zMiw1My4xMy04NC44MSwwLTk3LjQ4LTEwMi4zNi05Ny40OC0xNjYuN1M0MTIuOCwwLDQ5Ny42MSwwYzM3LjA0LDAsNjIuMzksMjEuNDUsNzkuNDUsNTIuNjRsLTI3Ljc4LDE2LjU3Yy0xMC4yMy0yMC40Ny0yNi44MS0zOC41MS01MS42Ny0zOC41MS01OS40NywwLTYzLjM3LDkzLjU4LTYzLjM3LDEzNi40OHMzLjksMTM1Ljk5LDYzLjM3LDEzNS45OWMyNS4zNSwwLDQ1LjMzLTIwLjk2LDU3LjUxLTQwLjk1bDI2LjgxLDE4LjUyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTc3NS45LDIwMi43N2MwLDIwLjQ3LTEuNDYsMTMxLjEyLTkwLjE3LDEzMS4xMi00MC45NSwwLTkwLjE3LTI5LjI1LTkwLjE3LTEzMS4xMnM0OC4yNS0xMzEuNiw5MC4xNy0xMzEuNiw5MC4xNywyOS4yNCw5MC4xNywxMzEuNk02MjkuNjgsMjAyLjc3YzAsMzcuMDUsNi44MiwxMDAuNDEsNTYuMDUsMTAwLjQxczU2LjA2LTYzLjM3LDU2LjA2LTEwMC40MS02LjgyLTEwMC45LTU2LjA2LTEwMC45LTU2LjA1LDYzLjM2LTU2LjA1LDEwMC45Ii8+PC9nPjwvc3ZnPg==" alt="ARCO Consultores">
+    <p class="hero-eyebrow">Sostenibilidad con criterio técnico · Estrategia basada en evidencia · Decisiones con impacto</p>
+    <h1>Convierte la <span>sostenibilidad</span> en una ventaja para tu negocio.</h1>
+    <p class="hero-desc">En ARCO ayudamos a las organizaciones a entender su punto de partida, priorizar oportunidades y transformar la sostenibilidad en decisiones estratégicas para el negocio.<br><br>Como primer paso, te invitamos a conocer el nivel de madurez de tu organización a través de un diagnóstico rápido.</p>
+    <a href="#registro" class="hero-cta">Conocer mi punto de partida
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 10h10M12 7l3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="resource-strip">
+  <div class="resource-strip-inner">
+    <div class="resource-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <p class="resource-txt">Diagnóstico de sostenibilidad de ARCO Consultores<span>· Resultado inmediato</span></p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<section class="main-section" id="registro">
+  <div class="main-layout">
+
+    <!-- COLUMNA IZQUIERDA -->
+    <div class="col-info">
+      <p class="eyebrow">¿Qué vas a descubrir?</p>
+      <h2 class="col-titulo">Una mirada clara del estado actual de tu organización.</h2>
+      <p class="col-desc">El diagnóstico analiza algunos de los factores que hoy determinan cómo una empresa se prepara para responder a las exigencias del mercado y aprovechar las oportunidades de la sostenibilidad.</p>
+      <div class="beneficios">
+        <div class="beneficio"><div class="beneficio-num">1</div><div class="beneficio-txt"><p>Tu nivel de madurez actual</p><small>Entiende en qué punto se encuentra hoy tu organización y cuáles son sus principales fortalezas y oportunidades.</small></div></div>
+        <div class="beneficio"><div class="beneficio-num">2</div><div class="beneficio-txt"><p>Las prioridades más relevantes para avanzar</p><small>Identifica los temas que pueden generar mayor valor para tu empresa en el corto y mediano plazo.</small></div></div>
+        <div class="beneficio"><div class="beneficio-num">3</div><div class="beneficio-txt"><p>Una visión más estratégica de la sostenibilidad</p><small>Descubre cómo este tema puede contribuir a la competitividad, la gestión del riesgo y el crecimiento del negocio.</small></div></div>
+        <div class="beneficio"><div class="beneficio-num">4</div><div class="beneficio-txt"><p>Tu siguiente paso</p><small>Recibe una orientación inicial sobre las acciones que podrían tener mayor impacto para tu organización.</small></div></div>
+      </div>
+      <div class="cita">
+        <blockquote>"La sostenibilidad genera más valor cuando deja de ser un esfuerzo aislado y se convierte en parte de la estrategia del negocio."</blockquote>
+        <p class="cita-autor">Equipo ARCO Consultores</p>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA -->
+    <div class="col-form">
+      <div class="form-card">
+
+        <!-- PASO 1: FORMULARIO -->
+        <div id="formWrapper">
+          <p class="form-titulo">Comienza tu diagnóstico</p>
+          <p class="form-sub">Completa tus datos para acceder al diagnóstico y recibir tus resultados. Si lo deseas, un consultor de ARCO podrá ayudarte a interpretarlos y convertirlos en oportunidades de acción.</p>
+          <form id="formLead" novalidate autocomplete="on">
+            <div class="campo"><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Martínez" autocomplete="name" maxlength="120"><div class="campo-error" id="err-nombre">Ingresa tu nombre completo (solo letras).</div></div>
+            <div class="campo"><label for="empresa">Empresa</label><input type="text" id="empresa" name="empresa" placeholder="Nombre de tu organización" autocomplete="organization" maxlength="120"><div class="campo-error" id="err-empresa">Ingresa el nombre de tu empresa.</div></div>
+            <div class="campo"><label for="cargo">Cargo</label><input type="text" id="cargo" name="cargo" placeholder="Ej. Gerente de Sostenibilidad" autocomplete="organization-title" maxlength="120"><div class="campo-error" id="err-cargo">Ingresa tu cargo.</div></div>
+            <div class="campo"><label for="email">Correo corporativo</label><input type="email" id="email" name="email" placeholder="tu@empresa.com" autocomplete="email" maxlength="200" inputmode="email"><div class="campo-error" id="err-email">Necesitamos un correo válido.</div></div>
+            <div class="campo"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" autocomplete="tel" maxlength="20" inputmode="tel"><div class="campo-error" id="err-telefono">Ingresa un número de contacto válido.</div></div>
+            <button type="submit" class="btn-submit" id="btnEnviar"><div class="btn-spinner" id="spinner"></div><span id="btnTxt">Iniciar diagnóstico</span></button>
+            <p class="legal">Al enviar tu información autorizas a ARCO Consultores a compartir contigo los resultados del diagnóstico y contenido relacionado con sostenibilidad. Tus datos serán tratados de manera confidencial.</p>
+          </form>
+          <div class="estado" id="estadoFallo"><div class="estado-fallo"><p class="fallo-titulo">Algo no salió bien</p><p class="fallo-desc">No pudimos guardar tu información. Por favor intenta de nuevo.</p><button class="btn-reintentar" id="btnReintentar">Intentar de nuevo</button></div></div>
+          <div class="form-garantias">
+            <div class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg>Tus datos son confidenciales y no se comparten con terceros.</div>
+            <div class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-linecap="round"/><polyline points="12,6 12,12 16,14" stroke-linecap="round" stroke-linejoin="round"/></svg>Resultado inmediato al finalizar.</div>
+          </div>
+        </div>
+
+        <!-- PASO 2: QUIZ -->
+        <div id="quizWrapper">
+          <p class="quiz-progress-label" id="quizLabel">Pregunta 1</p>
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizFill"></div></div>
+          <p class="quiz-bloque" id="quizBloqueLabel"></p>
+          <p class="quiz-pregunta" id="quizPreguntaTxt"></p>
+          <div id="quizOpciones"></div>
+          <p class="quiz-alerta" id="quizAlerta">Selecciona una opción para continuar.</p>
+          <div class="quiz-nav">
+            <button class="btn-quiz-ant" id="btnAnt" style="display:none">← Atrás</button>
+            <button class="btn-quiz-sig" id="btnSig">Siguiente<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 10h10M12 7l3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+
+        <!-- PASO 3: RESULTADO -->
+        <div id="resultadoWrapper">
+          <div class="res-header">
+            <p class="res-eyebrow">Tu diagnóstico ARCO</p>
+            <!-- Frase personalizada con empresa + etapa -->
+            <p class="res-etapa-frase" id="resEtapaFrase"></p>
+            <!-- Píldora grande con la categoría -->
+            <span class="res-pill" id="resPill"></span>
+          </div>
+
+          <!-- Velocímetro + % -->
+          <div class="res-gauge-wrap">
+            <div class="res-gauge">
+              <svg viewBox="0 0 120 72" xmlns="http://www.w3.org/2000/svg">
+                <!-- Track -->
+                <path d="M10,66 A50,50 0 0,1 110,66" fill="none" stroke="#E5E9E0" stroke-width="10" stroke-linecap="round"/>
+                <!-- Fill — se anima vía JS -->
+                <path id="gaugeFill" d="M10,66 A50,50 0 0,1 110,66" fill="none" stroke="#A1DB23" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/>
+              </svg>
+            </div>
+            <div class="res-gauge-info">
+              <p class="res-gauge-pct" id="resGaugePct">0%</p>
+              <p class="res-gauge-label">Índice de madurez en sostenibilidad</p>
+            </div>
+          </div>
+
+          <!-- Barras por bloque -->
+          <div class="res-bloques">
+            <p class="res-bloques-titulo">Puntuación por bloque</p>
+            <div id="resBloques"></div>
+          </div>
+
+          <!-- Mensaje personalizado -->
+          <p class="res-mensaje" id="resMensaje"></p>
+
+          <!-- Próximo paso -->
+          <div class="res-paso-box">
+            <p class="res-paso-label">Próximo paso recomendado</p>
+            <p class="res-paso-txt" id="resPaso"></p>
+          </div>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/573174276520?text=Hola%2C%20acabo%20de%20hacer%20el%20diagn%C3%B3stico%20de%20sostenibilidad%20de%20ARCO%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20mis%20resultados." class="btn-whatsapp" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Contactar a ARCO por WhatsApp
+          </a>
+          <p class="resultado-nota">Un consultor de ARCO revisará tu diagnóstico y se pondrá en contacto contigo.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <img class="footer-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NzUuOSAzMzUuODMiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojZmZmO308L3N0eWxlPjwvZGVmcz48ZyBpZD0iTGF5ZXJfMS0yIj48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01Ni4wNiwyNjAuMjhsLTIzLjg5LDc1LjU1TDAsMzI0LjE0LDc5LjkzLDc1LjU1aDQxLjkybDc5LjkzLDI0OC41OC0zMi4xNywxMS43LTIzLjQtNzUuNTVINTYuMDZaTTEwMC45LDExMy41N2wtMzYuMDcsMTE3LjQ3aDcyLjE0bC0zNi4wNy0xMTcuNDdaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjI4LjU4LDQuMzloODcuNzNjMzIuMTcsMCw3Mi42MiwyNy43OCw3Mi42Miw4Ni4yNywwLDM5Ljk3LTE2LjA4LDc3Ljk5LTU2LjA1LDkxLjYzbDY3LjI2LDEzOS40LTI5LjI1LDE0LjE0LTczLjExLTE1MS4xaC0zNi41NnYxNDQuNzZoLTMyLjY2VjQuMzlaTTI2MS4yMywxNTUuNDloNDcuNzdjMjguMjcsMCw0NS44Mi0yMC45Niw0NS44Mi02NC44M3MtMjAuNDctNTcuMDMtNTMuNjItNTcuMDNoLTM5Ljk3djEyMS44NloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01ODEuOTMsMjgwLjc1Yy0xOS4wMSwzMC43MS00Ny4yOCw1My4xMy04NC4zMiw1My4xMy04NC44MSwwLTk3LjQ4LTEwMi4zNi05Ny40OC0xNjYuN1M0MTIuOCwwLDQ5Ny42MSwwYzM3LjA0LDAsNjIuMzksMjEuNDUsNzkuNDUsNTIuNjRsLTI3Ljc4LDE2LjU3Yy0xMC4yMy0yMC40Ny0yNi44MS0zOC41MS01MS42Ny0zOC41MS01OS40NywwLTYzLjM3LDkzLjU4LTYzLjM3LDEzNi40OHMzLjksMTM1Ljk5LDYzLjM3LDEzNS45OWMyNS4zNSwwLDQ1LjMzLTIwLjk2LDU3LjUxLTQwLjk1bDI2LjgxLDE4LjUyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTc3NS45LDIwMi43N2MwLDIwLjQ3LTEuNDYsMTMxLjEyLTkwLjE3LDEzMS4xMi00MC45NSwwLTkwLjE3LTI5LjI1LTkwLjE3LTEzMS4xMnM0OC4yNS0xMzEuNiw5MC4xNy0xMzEuNiw5MC4xNywyOS4yNCw5MC4xNywxMzEuNk02MjkuNjgsMjAyLjc3YzAsMzcuMDUsNi44MiwxMDAuNDEsNTYuMDUsMTAwLjQxczU2LjA2LTYzLjM3LDU2LjA2LTEwMC40MS02LjgyLTEwMC45LTU2LjA2LTEwMC45LTU2LjA1LDYzLjM2LTU2LjA1LDEwMC45Ii8+PC9nPjwvc3ZnPg==" alt="ARCO Consultores">
+    <p class="footer-txt">ARCO Consultores · Sostenibilidad y economía circular · Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- UTM -->
+<script>
+// UTMs leídos desde la URL (GitHub Pages conserva los parámetros)
+var _p = new URLSearchParams(window.location.search);
+var utmFinal = {
+  campaign: _p.get('utm_campaign') || '',
+  source:   _p.get('utm_source')   || '',
+  medium:   _p.get('utm_medium')   || '',
+  content:  _p.get('utm_content')  || '',
+};
+
+/* ═══ PREGUNTAS ════════════════════════════
+   Flujo: P1-P6 (normales) → P7 → si B/C/D → P8 (multiselect cualitativa) → P9-P14
+   P14 = cualitativa con comentario
+   Preguntas que SUMAN: P1-P7, P9, P10, P11, P12, P13 (12 preguntas × 4 = 48 pts máx)
+   Preguntas cualitativas (no suman): P8, P14
+   Rango: 12–48
+═══════════════════════════════════════════ */
+var BLOQUES_INFO = [
+  { nombre:'Estrategia y Gobernanza',    pregs:[0,1,2],    max:12 },
+  { nombre:'Economía Circular y Operación', pregs:[3,4,5], max:12 },
+  { nombre:'Ambiental y Social',         pregs:[6,8,9],    max:12 }, // P7=idx6, P9=idx8, P10=idx9
+  { nombre:'Riesgos, Mercado y Oportunidad', pregs:[10,11,12], max:12 }, // P11-P13
+];
+
+// idx en PREGUNTAS array
+var PREGUNTAS = [
+  // idx 0 — P1
+  { bloque:'Bloque 1 — Estrategia y Gobernanza', num:1,
+    pregunta:'¿Cómo describirías el rol de la sostenibilidad en la estrategia de tu empresa hoy?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'La abordamos cuando surge una necesidad puntual, por ejemplo, si un cliente lo solicita.',pts:1},
+      {letra:'B',texto:'Tenemos iniciativas en marcha, pero funcionan de forma independiente entre sí.',pts:2},
+      {letra:'C',texto:'Existe una estrategia de sostenibilidad definida, aunque todavía no es prioridad para la alta dirección.',pts:3},
+      {letra:'D',texto:'Es un pilar central de la estrategia de negocio, con respaldo activo de la alta dirección.',pts:4},
+    ]},
+  // idx 1 — P2
+  { bloque:'Bloque 1 — Estrategia y Gobernanza', num:2,
+    pregunta:'¿Quién lidera los temas de sostenibilidad en tu organización?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'Nadie en específico / se reparte informalmente entre varias personas.',pts:1},
+      {letra:'B',texto:'Una persona lo asume como tarea adicional a su rol principal.',pts:2},
+      {letra:'C',texto:'Hay un equipo o responsable dedicado, pero con recursos limitados.',pts:3},
+      {letra:'D',texto:'Hay un equipo dedicado con presupuesto propio y reporte directo a gerencia.',pts:4},
+    ]},
+  // idx 2 — P3
+  { bloque:'Bloque 1 — Estrategia y Gobernanza', num:3,
+    pregunta:'¿Cómo es hoy la medición o reporte de indicadores de sostenibilidad en tu empresa?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'Aún estamos identificando qué indicadores tendría sentido empezar a medir.',pts:1},
+      {letra:'B',texto:'Medimos algunos datos básicos, pero no de forma sistemática.',pts:2},
+      {letra:'C',texto:'Tenemos un sistema de medición, aunque todavía no lo usamos para tomar decisiones.',pts:3},
+      {letra:'D',texto:'Medimos, reportamos y usamos estos datos activamente para mejorar y tomar decisiones.',pts:4},
+    ]},
+  // idx 3 — P4
+  { bloque:'Bloque 2 — Economía Circular y Operación', num:4,
+    pregunta:'¿Cómo gestiona tu empresa los residuos o subproductos de su operación?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'Los gestionamos de forma convencional, sin un proceso diferenciado.',pts:1},
+      {letra:'B',texto:'Separamos algunos materiales, pero no hay un proceso formal.',pts:2},
+      {letra:'C',texto:'Tenemos un programa de gestión de residuos con métricas básicas.',pts:3},
+      {letra:'D',texto:'Hemos rediseñado procesos para reducir, reutilizar o valorizar residuos activamente.',pts:4},
+      {letra:'E',texto:'Nuestra operación no genera residuos ni subproductos.',pts:0},
+    ]},
+  // idx 4 — P5
+  { bloque:'Bloque 2 — Economía Circular y Operación', num:5,
+    pregunta:'¿Tu empresa ha evaluado el ciclo de vida de sus productos, servicios o líneas (ej. huella de carbono, huella hídrica, entre otros)?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'No, nunca lo hemos analizado.',pts:1},
+      {letra:'B',texto:'Lo hemos conversado internamente, sin un análisis formal todavía.',pts:2},
+      {letra:'C',texto:'Tenemos información parcial sobre algunos productos, servicios o líneas.',pts:3},
+      {letra:'D',texto:'Tenemos un análisis de ciclo de vida que guía decisiones de diseño o compra.',pts:4},
+    ]},
+  // idx 5 — P6
+  { bloque:'Bloque 2 — Economía Circular y Operación', num:6,
+    pregunta:'¿Qué tan relevante es la sostenibilidad como criterio de selección a la hora de elegir un proveedor?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'Es un criterio que aún no incorporamos en la selección de proveedores.',pts:1},
+      {letra:'B',texto:'Lo consideramos informalmente, sin criterios definidos.',pts:2},
+      {letra:'C',texto:'Tenemos criterios básicos de selección, pero no los auditamos.',pts:3},
+      {letra:'D',texto:'Evaluamos y acompañamos activamente a proveedores en sostenibilidad.',pts:4},
+    ]},
+  // idx 6 — P7 (SUMA; si responde B/C/D → mostrar P8 antes de seguir)
+  { bloque:'Bloque 3 — Ambiental y Social', num:7,
+    pregunta:'¿Tu empresa cuenta con un Sistema de Gestión Ambiental (SGA)?',
+    tipo:'single', mostrarP8siNoBCD: true,
+    opciones:[
+      {letra:'A',texto:'No contamos con un sistema de gestión ambiental.',pts:1},
+      {letra:'B',texto:'Estamos en proceso de implementarlo, o tenemos prácticas aisladas sin sistema formal.',pts:2},
+      {letra:'C',texto:'Contamos con un sistema de gestión ambiental, pero no está certificado ni cubre todas las áreas.',pts:3},
+      {letra:'D',texto:'Contamos con un sistema de gestión ambiental implementado y/o certificado (ej. ISO 14001) que cubre toda la operación.',pts:4},
+    ]},
+  // idx 7 — P8 (CUALITATIVA multiselect; solo si P7 = B/C/D)
+  { bloque:'Bloque 3 — Ambiental y Social', num:8,
+    pregunta:'¿Qué recursos o temas ambientales cubre tu sistema de gestión? (puedes seleccionar más de una)',
+    tipo:'multi', cualitativa:true, condicional:true,
+    opciones:[
+      {letra:'A',texto:'Agua',pts:0},
+      {letra:'B',texto:'Energía',pts:0},
+      {letra:'C',texto:'Suelo',pts:0},
+      {letra:'D',texto:'Biodiversidad',pts:0},
+      {letra:'E',texto:'Emisiones / cambio climático',pts:0},
+      {letra:'F',texto:'Otro',pts:0,conCampoAbierto:true},
+    ]},
+  // idx 8 — P9
+  { bloque:'Bloque 3 — Ambiental y Social', num:9,
+    pregunta:'¿Tu empresa cuenta con un modelo o estrategia de relacionamiento con sus grupos de interés (comunidades, colaboradores, clientes, proveedores)?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'No, el relacionamiento es informal o reactivo.',pts:1},
+      {letra:'B',texto:'Tenemos canales de comunicación básicos, pero sin estrategia definida.',pts:2},
+      {letra:'C',texto:'Contamos con un modelo de relacionamiento definido para algunos grupos de interés.',pts:3},
+      {letra:'D',texto:'Contamos con un modelo de relacionamiento formal, con mecanismos de diálogo y seguimiento para los grupos de interés priorizados.',pts:4},
+    ]},
+  // idx 9 — P10
+  { bloque:'Bloque 3 — Ambiental y Social', num:10,
+    pregunta:'¿Cómo se estructuran los programas de impacto social de tu empresa?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'No tenemos programas de impacto social.',pts:1},
+      {letra:'B',texto:'Realizamos iniciativas puntuales o donaciones ocasionales, sin estructura.',pts:2},
+      {letra:'C',texto:'Tenemos programas estructurados en una o dos áreas (ej. educación, empleo local), con seguimiento básico.',pts:3},
+      {letra:'D',texto:'Tenemos programas estructurados en múltiples áreas, con objetivos medibles y reporte de resultados.',pts:4},
+    ]},
+  // idx 10 — P11
+  { bloque:'Bloque 4 — Riesgos, Mercado y Oportunidad', num:11,
+    pregunta:'¿Tu empresa ha identificado riesgos regulatorios, reputacionales, legales, financieros, entre otros, relacionados con sostenibilidad que la afecten directamente?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'Es un tema que tenemos pendiente de revisar.',pts:1},
+      {letra:'B',texto:'Sabemos que existen, pero no los hemos evaluado a fondo.',pts:2},
+      {letra:'C',texto:'Identificamos los principales riesgos, pero no tenemos plan de acción.',pts:3},
+      {letra:'D',texto:'Tenemos riesgos identificados y un plan de mitigación en marcha.',pts:4},
+    ]},
+  // idx 11 — P12
+  { bloque:'Bloque 4 — Riesgos, Mercado y Oportunidad', num:12,
+    pregunta:'¿La sostenibilidad ha sido un factor para ganar o perder oportunidades de negocio?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'No lo sabemos / nunca lo hemos evaluado.',pts:1},
+      {letra:'B',texto:'Creemos que nos ha afectado, pero no tenemos evidencia clara.',pts:2},
+      {letra:'C',texto:'Hemos perdido o casi perdido alguna oportunidad por este motivo.',pts:3},
+      {letra:'D',texto:'Hemos ganado negocio o acceso a capital gracias a nuestro desempeño en sostenibilidad.',pts:4},
+    ]},
+  // idx 12 — P13
+  { bloque:'Bloque 4 — Riesgos, Mercado y Oportunidad', num:13,
+    pregunta:'¿Tu empresa comunica o reporta externamente su desempeño en sostenibilidad?',
+    tipo:'single',
+    opciones:[
+      {letra:'A',texto:'No hemos publicado nada externamente sobre este tema.',pts:1},
+      {letra:'B',texto:'Compartimos algo puntual (redes sociales, sitio web), sin un formato estructurado.',pts:2},
+      {letra:'C',texto:'Publicamos un informe o reporte de sostenibilidad, aunque de forma ocasional o sin estándar definido.',pts:3},
+      {letra:'D',texto:'Publicamos un reporte alineado a un estándar (GRI, ESRS u otro), de forma recurrente.',pts:4},
+    ]},
+  // idx 13 — P14 (cualitativa con comentario)
+  { bloque:'Bloque 4 — Riesgos, Mercado y Oportunidad', num:14,
+    pregunta:'Si pudieras resolver UN reto de sostenibilidad en tu empresa este año, ¿cuál sería?',
+    tipo:'single', cualitativa:true, conComentario:true,
+    opciones:[
+      {letra:'A',texto:'Necesito un diagnóstico inicial para definir nuestro estado actual.',pts:0},
+      {letra:'B',texto:'Ya cuento con un diagnóstico, pero necesito identificar cuáles son mis prioridades.',pts:0},
+      {letra:'C',texto:'Necesito convencer a la dirección de que esto es prioritario.',pts:0},
+      {letra:'D',texto:'Necesito ayuda para medir y reportar lo que ya hacemos.',pts:0},
+      {letra:'E',texto:'Necesito llevar nuestra estrategia actual al siguiente nivel.',pts:0},
+    ]},
+];
+
+// Preguntas que suman (índices donde !cualitativa)
+// P7 (idx6) sí suma aunque tenga flag; P8 (idx7) NO suma; P14 (idx13) NO suma
+var SUMAN = [0,1,2,3,4,5,6,8,9,10,11,12]; // 12 preguntas × 4 = 48 pts máx
+var PUNTAJE_MAX = 48;
+
+var RESULTADOS = [
+  { min:12, max:21, nombre:'Semilla',
+    paso:'Sesión de diagnóstico inicial con ARCO para identificar 2-3 acciones de alto impacto y bajo costo.',
+    desc:'[EMPRESA] se encuentra en una etapa inicial de su camino hacia la sostenibilidad. Se identifican iniciativas puntuales o una intención de avanzar, pero aún no existe una estructura formal que oriente la gestión. Los temas ambientales, sociales y de gobernanza no están integrados de manera estratégica ni cuentan con mecanismos de seguimiento sistemático.'},
+  { min:22, max:31, nombre:'Plántula',
+    paso:'Workshop de alineación estratégica con ARCO para conectar iniciativas actuales con objetivos de negocio medibles.',
+    desc:'[EMPRESA] ha comenzado a estructurar su gestión en sostenibilidad. Cuenta con algunas políticas, responsables o acciones definidas, pero su implementación todavía no es consistente ni está integrada de manera transversal en todas las áreas. Se evidencian avances importantes, aunque aún no dispone de una medición robusta ni de una gestión plenamente articulada.'},
+  { min:32, max:40, nombre:'Árbol',
+    paso:'Evaluación de oportunidades junto a ARCO, de diferenciación y acceso a financiamiento verde o mercados ESG.',
+    desc:'La sostenibilidad está formalizada e integrada en la operación de [EMPRESA]. Existen metas claras, responsables definidos y mecanismos de seguimiento a través de indicadores. La organización gestiona sus impactos ambientales, sociales y de gobernanza de manera más estructurada y cuenta con prácticas de gobernanza consolidadas.'},
+  { min:41, max:48, nombre:'Fruto',
+    paso:'Conversación con ARCO sobre posicionamiento y comunicación estratégica del desempeño en sostenibilidad.',
+    desc:'La sostenibilidad es estratégica, transversal y medible dentro de [EMPRESA]. La organización integra criterios ESG en su toma de decisiones, mide resultados y demuestra impacto. Además, cuenta con roles formalizados, procesos de capacitación estructurados y una generación de valor clara a través de los empleos verdes y una gestión ambiental avanzada.'},
+];
+
+/* ═══ ESTADO ═══════════════════════════════ */
+var estado = {
+  secuencia: [],       // índices en PREGUNTAS según flujo dinámico
+  posActual:  0,       // posición en la secuencia
+  respuestas: {},      // { idx: opcionIdx } para single; { idx: [bool,...] } para multi
+  multiOtro:  {},      // texto campo abierto "Otro" por idx
+  comentario: '',
+  emailLead:  '',
+  empresaLead:''
+};
+
+/* Construye la secuencia de preguntas según respuesta a P7 */
+function construirSecuencia(){
+  var base = [0,1,2,3,4,5,6]; // P1-P7
+  // P8 solo si P7 (idx6) respondió B(1), C(2) o D(3) — opción ≥ 1
+  var respP7 = estado.respuestas[6];
+  if(respP7 !== undefined && respP7 >= 1){
+    base.push(7); // incluir P8
+  }
+  base = base.concat([8,9,10,11,12,13]); // P9-P14
+  estado.secuencia = base;
+}
+
+/* ═══ HELPERS ═══════════════════════════════ */
+function detectarDispositivo(){var ua=navigator.userAgent;if(/Mobi|Android/i.test(ua))return'mobile';if(/Tablet|iPad/i.test(ua))return'tablet';return'desktop';}
+function detectarOS(){var ua=navigator.userAgent;if(/iPhone|iPad|iPod/.test(ua))return'iOS';if(/Android/.test(ua))return'Android';if(/Windows/.test(ua))return'Windows';if(/Mac/.test(ua))return'macOS';return'Otro';}
+function soloLetras(v){return /^[A-Za-záéíóúÁÉÍÓÚüÜñÑ\s'-]{2,}$/.test(v.trim());}
+function emailValido(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());}
+function telefonoValido(v){return /^\+?[\d\s\-().]{7,20}$/.test(v.trim());}
+function textoMinimo(v){return v.trim().length>=2;}
+
+function marcarCampo(id,ok){
+  var el=document.getElementById(id),er=document.getElementById('err-'+id);
+  if(!el) return ok;
+  el.classList.toggle('con-error',!ok);
+  el.classList.toggle('valido',ok);
+  if(er) er.classList.toggle('visible',!ok);
+  return ok;
+}
+
+/* ═══ VALIDACIÓN FORMULARIO ═══════════════ */
+['nombre','empresa','cargo','email','telefono'].forEach(function(id){
+  var el=document.getElementById(id); if(!el) return;
+  el.addEventListener('blur',function(){
+    if(!el.value.trim()) return;
+    if(id==='nombre')   marcarCampo('nombre',soloLetras(el.value));
+    if(id==='empresa')  marcarCampo('empresa',textoMinimo(el.value));
+    if(id==='cargo')    marcarCampo('cargo',textoMinimo(el.value));
+    if(id==='email')    marcarCampo('email',emailValido(el.value));
+    if(id==='telefono') marcarCampo('telefono',telefonoValido(el.value));
+  });
+  el.addEventListener('input',function(){
+    el.classList.remove('con-error','valido');
+    var er=document.getElementById('err-'+id); if(er) er.classList.remove('visible');
+  });
+});
+document.getElementById('telefono').addEventListener('keypress',function(e){
+  if(!/[\d\s\+\-\(\)]/.test(e.key)&&!['Backspace','Tab','Enter','ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault();
+});
+
+/* ═══ ENVÍO FORMULARIO ════════════════════ */
+document.getElementById('formLead').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('nombre').value,
+      em=document.getElementById('empresa').value,
+      ca=document.getElementById('cargo').value,
+      ml=document.getElementById('email').value,
+      tl=document.getElementById('telefono').value;
+  var ok=marcarCampo('nombre',soloLetras(n))&
+         marcarCampo('empresa',textoMinimo(em))&
+         marcarCampo('cargo',textoMinimo(ca))&
+         marcarCampo('email',emailValido(ml))&
+         marcarCampo('telefono',telefonoValido(tl));
+  if(!ok){var fe=document.querySelector('.con-error');if(fe)fe.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  var btn=document.getElementById('btnEnviar'),sp=document.getElementById('spinner'),bt=document.getElementById('btnTxt');
+  btn.disabled=true;sp.style.display='block';bt.textContent='Guardando...';
+  estado.emailLead=ml.trim();
+  estado.empresaLead=em.trim();
+  var payload={nombre:n.trim(),empresa:em.trim(),cargo:ca.trim(),email:ml.trim(),telefono:tl.trim(),
+    utm_campaign:utmFinal.campaign||'',utm_source:utmFinal.source||'',utm_medium:utmFinal.medium||'',utm_content:utmFinal.content||'',
+    pagina:window.location.href,dispositivo:detectarDispositivo(),sistemaOS:detectarOS(),idioma:navigator.language||''};
+  // ⬇ URL de tu Apps Script (no cambia aunque muevas el HTML a GitHub)
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzGDM3nVouygMeqEYqUi7a_70tOUcy5jYuelN6UiENBJWDk-6IE0j3HXk5lftPh_TiY/exec';
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode:   'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify({ accion: 'guardarLead', data: payload })
+  })
+  .then(function(){
+    document.getElementById('formWrapper').style.display = 'none';
+    iniciarQuiz();
+  })
+  .catch(function(err){
+    console.error(err);
+    btn.disabled = false; sp.style.display = 'none'; bt.textContent = 'Iniciar diagnóstico';
+    document.getElementById('estadoFallo').classList.add('activo');
+  });
+});
+document.getElementById('btnReintentar').addEventListener('click',function(){
+  document.getElementById('estadoFallo').classList.remove('activo');
+  var btn=document.getElementById('btnEnviar'),sp=document.getElementById('spinner'),bt=document.getElementById('btnTxt');
+  btn.disabled=false;sp.style.display='none';bt.textContent='Iniciar diagnóstico';
+});
+
+/* ═══ QUIZ ════════════════════════════════ */
+function iniciarQuiz(){
+  estado.posActual=0; estado.respuestas={}; estado.multiOtro={}; estado.comentario='';
+  construirSecuencia();
+  document.getElementById('quizWrapper').classList.add('activo');
+  renderPregunta();
+}
+
+function renderPregunta(){
+  var pos   = estado.posActual;
+  var idx   = estado.secuencia[pos];
+  var q     = PREGUNTAS[idx];
+  var total = estado.secuencia.length;
+
+  document.getElementById('quizLabel').textContent = 'Pregunta '+(pos+1)+' de '+total;
+  document.getElementById('quizFill').style.width  = ((pos/total)*100)+'%';
+  document.getElementById('quizBloqueLabel').textContent = q.bloque;
+  document.getElementById('quizPreguntaTxt').textContent = q.pregunta;
+  document.getElementById('quizAlerta').classList.remove('visible');
+
+  var cont = document.getElementById('quizOpciones');
+  cont.innerHTML = '';
+
+  if(q.tipo === 'multi'){
+    // Renderizar checkboxes
+    var wrapCb = document.createElement('div');
+    wrapCb.className = 'quiz-checkbox-wrap';
+    var seleccionadas = estado.respuestas[idx] || [];
+    q.opciones.forEach(function(op, i){
+      var div = document.createElement('div');
+      div.className = 'quiz-checkbox' + (seleccionadas[i] ? ' seleccionada' : '');
+      div.innerHTML = '<div class="quiz-checkbox-box"></div><div class="quiz-checkbox-txt">'+op.texto+'</div>';
+      div.addEventListener('click', function(){
+        if(!estado.respuestas[idx]) estado.respuestas[idx] = new Array(q.opciones.length).fill(false);
+        estado.respuestas[idx][i] = !estado.respuestas[idx][i];
+        div.classList.toggle('seleccionada', estado.respuestas[idx][i]);
+        if(op.conCampoAbierto){
+          var campo = document.getElementById('campoOtro_'+idx);
+          if(campo) campo.style.display = estado.respuestas[idx][i] ? 'block' : 'none';
+        }
+        document.getElementById('quizAlerta').classList.remove('visible');
+      });
+      wrapCb.appendChild(div);
+      if(op.conCampoAbierto){
+        var inp = document.createElement('input');
+        inp.type = 'text'; inp.id = 'campoOtro_'+idx;
+        inp.className = 'quiz-otro-input'; inp.placeholder = 'Especifica aquí...';
+        inp.maxLength = 200;
+        inp.style.display = (seleccionadas[i]) ? 'block' : 'none';
+        inp.value = estado.multiOtro[idx] || '';
+        inp.addEventListener('input', function(){ estado.multiOtro[idx] = inp.value; });
+        wrapCb.appendChild(inp);
+      }
+    });
+    cont.appendChild(wrapCb);
+  } else {
+    // Renderizar opciones single
+    var wrap = document.createElement('div');
+    wrap.className = 'quiz-opciones';
+    q.opciones.forEach(function(op, i){
+      var div = document.createElement('div');
+      div.className = 'quiz-opcion' + (estado.respuestas[idx] === i ? ' seleccionada' : '');
+      div.innerHTML = '<div class="quiz-opcion-letra">'+op.letra+'</div><div class="quiz-opcion-txt">'+op.texto+'</div>';
+      div.addEventListener('click', function(){
+        wrap.querySelectorAll('.quiz-opcion').forEach(function(d){d.classList.remove('seleccionada');});
+        div.classList.add('seleccionada');
+        estado.respuestas[idx] = i;
+        document.getElementById('quizAlerta').classList.remove('visible');
+        // Reconstruir secuencia si es P7 (idx 6)
+        if(idx === 6){ construirSecuencia(); }
+        // Mostrar comentario si aplica
+        var cw = document.getElementById('comentarioWrap');
+        if(cw) cw.style.display = 'block';
+      });
+      wrap.appendChild(div);
+    });
+    cont.appendChild(wrap);
+
+    // Campo comentario para P14
+    if(q.conComentario){
+      var cwrap = document.createElement('div');
+      cwrap.className = 'quiz-comentario-wrap'; cwrap.id = 'comentarioWrap';
+      cwrap.style.display = (estado.respuestas[idx] !== undefined) ? 'block' : 'none';
+      cwrap.innerHTML = '<label class="quiz-comentario-label">¿Quieres contarnos un poco más? (opcional)</label><textarea class="quiz-comentario" id="comentarioTexto" placeholder="Puedes ampliar tu respuesta aquí..." maxlength="600">'+(estado.comentario||'')+'</textarea>';
+      cont.appendChild(cwrap);
+    }
+  }
+
+  // Botones nav
+  var btnAnt = document.getElementById('btnAnt');
+  var btnSig = document.getElementById('btnSig');
+  btnAnt.style.display = pos === 0 ? 'none' : 'block';
+  var esUltima = pos === estado.secuencia.length - 1;
+  btnSig.innerHTML = (esUltima ? 'Ver mi diagnóstico' : 'Siguiente') +
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 10h10M12 7l3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+document.getElementById('btnSig').addEventListener('click', function(){
+  var pos = estado.posActual;
+  var idx = estado.secuencia[pos];
+  var q   = PREGUNTAS[idx];
+
+  // Validar selección
+  if(q.tipo === 'single'){
+    if(estado.respuestas[idx] === undefined){
+      document.getElementById('quizAlerta').classList.add('visible'); return;
+    }
+  } else {
+    // Multi: al menos una seleccionada (o pueden saltar si es opcional)
+    // La hacemos requerida: al menos 1
+    var sel = estado.respuestas[idx];
+    if(!sel || !sel.some(function(v){return v;})){
+      document.getElementById('quizAlerta').classList.add('visible'); return;
+    }
+  }
+
+  // Guardar comentario si aplica
+  var textoEl = document.getElementById('comentarioTexto');
+  if(textoEl) estado.comentario = textoEl.value.trim();
+
+  if(pos < estado.secuencia.length - 1){
+    estado.posActual++;
+    renderPregunta();
+  } else {
+    mostrarResultado();
+  }
+});
+
+document.getElementById('btnAnt').addEventListener('click', function(){
+  var textoEl = document.getElementById('comentarioTexto');
+  if(textoEl) estado.comentario = textoEl.value.trim();
+  if(estado.posActual > 0){ estado.posActual--; renderPregunta(); }
+});
+
+/* ═══ RESULTADO ═══════════════════════════ */
+function calcularPuntajePorBloque(){
+  var bloques = [
+    { nombre:'Estrategia y Gobernanza',        idxs:[0,1,2],    max:12 },
+    { nombre:'Economía Circular y Operación',  idxs:[3,4,5],    max:12 },
+    { nombre:'Ambiental y Social',             idxs:[6,8,9],    max:12 },
+    { nombre:'Riesgos, Mercado y Oportunidad', idxs:[10,11,12], max:12 },
+  ];
+  return bloques.map(function(b){
+    var pts = 0;
+    b.idxs.forEach(function(i){
+      if(estado.respuestas[i] !== undefined){
+        pts += PREGUNTAS[i].opciones[estado.respuestas[i]].pts;
+      }
+    });
+    return { nombre:b.nombre, pts:pts, max:b.max, pct:Math.round((pts/b.max)*100) };
+  });
+}
+
+function mostrarResultado(){
+  // Puntaje total (solo preguntas que suman)
+  var puntaje = 0;
+  SUMAN.forEach(function(i){
+    if(estado.respuestas[i] !== undefined){
+      puntaje += PREGUNTAS[i].opciones[estado.respuestas[i]].pts;
+    }
+  });
+
+  // Texto P14
+  var retoTxt = '';
+  if(estado.respuestas[13] !== undefined) retoTxt = PREGUNTAS[13].opciones[estado.respuestas[13]].texto;
+
+  // P8 multiselect
+  var p8Txt = '';
+  var p8Resp = estado.respuestas[7];
+  if(p8Resp){
+    var selItems = [];
+    PREGUNTAS[7].opciones.forEach(function(op,i){
+      if(p8Resp[i]){
+        if(op.conCampoAbierto && estado.multiOtro[7]){ selItems.push('Otro: '+estado.multiOtro[7]); }
+        else { selItems.push(op.texto); }
+      }
+    });
+    p8Txt = selItems.join(', ');
+  }
+
+  // Categoría
+  var cat = RESULTADOS[0];
+  for(var r=0;r<RESULTADOS.length;r++){
+    if(puntaje>=RESULTADOS[r].min && puntaje<=RESULTADOS[r].max){cat=RESULTADOS[r];break;}
+  }
+
+  var empresa = estado.empresaLead || 'Tu empresa';
+  var desc = cat.desc.replace(/\[EMPRESA\]/g, empresa);
+  var pct  = Math.round((puntaje/PUNTAJE_MAX)*100);
+
+  // Mostrar UI
+  document.getElementById('quizWrapper').classList.remove('activo');
+  document.getElementById('resultadoWrapper').classList.add('activo');
+  document.getElementById('resPill').textContent         = cat.nombre;
+  document.getElementById('resEtapaFrase').innerHTML     = '<strong>' + empresa + '</strong> se encuentra en la etapa';
+  document.getElementById('resMensaje').textContent      = desc;
+  document.getElementById('resPaso').textContent      = cat.paso;
+  document.getElementById('resGaugePct').textContent  = pct + '%';
+
+  // Animar velocímetro (arco semicircular)
+  setTimeout(function(){
+    var fillEl = document.getElementById('gaugeFill');
+    if(fillEl){
+      var perim = 157; // longitud arco semicircular r=50
+      var offset = perim - (perim * pct / 100);
+      fillEl.style.transition = 'stroke-dashoffset 1s ease';
+      fillEl.style.strokeDashoffset = offset;
+    }
+  }, 100);
+
+  // Barras por bloque
+  var bloques = calcularPuntajePorBloque();
+  var resBloquesEl = document.getElementById('resBloques');
+  resBloquesEl.innerHTML = '';
+  bloques.forEach(function(b){
+    var item = document.createElement('div');
+    item.className = 'res-bloque-item';
+    item.innerHTML =
+      '<div class="res-bloque-header">'+
+        '<span class="res-bloque-name">'+b.nombre+'</span>'+
+        '<span class="res-bloque-pct">'+b.pct+'%</span>'+
+      '</div>'+
+      '<div class="res-bloque-bar-bg"><div class="res-bloque-bar-fill" style="width:0%" data-pct="'+b.pct+'"></div></div>';
+    resBloquesEl.appendChild(item);
+  });
+  // Animar barras
+  setTimeout(function(){
+    resBloquesEl.querySelectorAll('.res-bloque-bar-fill').forEach(function(el){
+      el.style.width = el.getAttribute('data-pct')+'%';
+    });
+  }, 200);
+
+  // Construir respuestas por pregunta para Sheets
+  var respDetalle = {};
+  PREGUNTAS.forEach(function(q,i){
+    var key = 'p'+(q.num);
+    if(q.tipo === 'multi'){
+      respDetalle[key+'_respuesta'] = p8Txt;
+      respDetalle[key+'_puntos']    = '';
+    } else {
+      if(estado.respuestas[i] !== undefined){
+        var op = q.opciones[estado.respuestas[i]];
+        respDetalle[key+'_respuesta'] = op.texto;
+        respDetalle[key+'_puntos']    = op.pts;
+      } else {
+        respDetalle[key+'_respuesta'] = '';
+        respDetalle[key+'_puntos']    = '';
+      }
+    }
+  });
+
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzGDM3nVouygMeqEYqUi7a_70tOUcy5jYuelN6UiENBJWDk-6IE0j3HXk5lftPh_TiY/exec';
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode:   'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify({ accion: 'actualizarDiagnostico', data: Object.assign({
+      email:           estado.emailLead,
+      empresa:         empresa,
+      categoria:       cat.nombre,
+      puntaje:         puntaje,
+      puntaje_pct:     pct,
+      p8_recursos:     p8Txt,
+      reto:            retoTxt,
+      reto_comentario: estado.comentario,
+    }, respDetalle) })
+  })
+  .then(function(){ console.log('Diagnóstico guardado'); })
+  .catch(function(e){ console.error('Error guardando diagnóstico:', e); });
+}
+</script>
+</body>
+</html>
